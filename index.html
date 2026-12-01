@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Marko: Free bug report &amp; UX check extension</title>
-  <meta name="description" content="Marko is a free Chrome extension for bug reports and UX reviews. Pin comments to any element, capture annotated screenshots, share reports. Sign up with email and password and start reporting." />
+  <meta name="description" content="Marko is a free Chrome extension for bug reports and UX reviews. Pin comments to any element with an automatic screenshot, triage them on a shared board. Sign in with Google or email and start reporting." />
   <link rel="icon" href="marko-128.png?v=1.14.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -830,7 +830,7 @@
       </figure>
     </div>
 
-    <p class="hero-sub">Marko saves your bug reports and UX feedback as pins anchored to real page elements, with annotated screenshots, severities, and comments, so your team can find, fix, and close anything in minutes.</p>
+    <p class="hero-sub">Marko saves your bug reports and UX feedback as pins anchored to real page elements, with screenshots, severities, and comments, so your team can find, fix, and close anything in minutes.</p>
 
     <div class="hero-cta">
       <a class="btn btn-primary" href="#install">
@@ -842,7 +842,7 @@
 
     <ul class="hero-trust">
       <li>Free forever</li>
-      <li>Local by default</li>
+      <li>Private to your team</li>
       <li>Open source · MIT</li>
       <li>By <a href="https://strativ.se" target="_blank" rel="noopener">Strativ</a></li>
     </ul>
@@ -1007,7 +1007,7 @@
           <div class="step-head"><span class="pin-n">1</span><h3>Sign up once</h3></div>
           <ul>
             <li>Install the extension, click the toolbar icon, hit <b>Get started</b>.</li>
-            <li>Sign up on the web with email and password. The extension picks up your session automatically; no copying tokens.</li>
+            <li>Sign in on the web with Google, or with email and password. The extension picks up your session automatically; no copying tokens.</li>
             <li>From then on the extension and the web app share one account.</li>
           </ul>
         </div>
@@ -1099,19 +1099,19 @@
           <div class="step-head"><span class="pin-n">5</span><h3>Track it on the board</h3></div>
           <ul>
             <li><b>Open in Marko app</b> takes you to the project dashboard.</li>
-            <li>Every project is a <b>kanban board</b> with a column per severity. Drag a card to re-triage it.</li>
-            <li>Filter by status, author, or free text, and export the whole project to <b>PDF</b> or <b>CSV</b>.</li>
+            <li>Every project is a <b>kanban board</b> with Backlog, To do, In progress and Done columns. Drag a card to move it along.</li>
+            <li>Filter by severity, assignee, author, or free text, and export the whole project to <b>PDF</b> or <b>CSV</b>.</li>
           </ul>
         </div>
         <div class="art" aria-hidden="true">
           <div class="m-cols" style="margin-bottom:12px">
+            <div class="m-col"><span style="background:#7b828e"></span><div class="m-mini"></div><div class="m-mini"></div></div>
+            <div class="m-col"><span style="background:#eab308"></span><div class="m-mini"></div></div>
             <div class="m-col"><span style="background:#0099ff"></span><div class="m-mini"></div><div class="m-mini"></div></div>
             <div class="m-col"><span style="background:#22c55e"></span><div class="m-mini"></div></div>
-            <div class="m-col"><span style="background:#eab308"></span><div class="m-mini"></div><div class="m-mini"></div></div>
-            <div class="m-col"><span style="background:#e5484d"></span><div class="m-mini"></div></div>
           </div>
           <div class="m-row" style="gap:6px">
-            <span class="chip no-dot">Active</span>
+            <span class="chip no-dot">Severity</span>
             <span class="chip no-dot">Assigned to</span>
             <span class="chip no-dot">Search</span>
           </div>
@@ -1164,22 +1164,22 @@
       <div class="card span-3" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4V6z"/></svg></div>
         <h3>Threads &amp; mentions</h3>
-        <p>Comment threads with @mentions, image attachments, and resolve states.</p>
+        <p>Comment threads with @mentions and resolve states, plus a Mentions inbox and toolbar badge.</p>
       </div>
       <div class="card span-2" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></div>
-        <h3>Annotated screenshots</h3>
-        <p>Arrows, boxes, pen, text, and a px ruler, captured with OS, browser, and viewport metadata.</p>
+        <h3>Automatic screenshots</h3>
+        <p>Every pin captures a cropped screenshot of its element, with device and viewport metadata.</p>
       </div>
       <div class="card span-2" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="8" rx="1"/></svg></div>
         <h3>Kanban triage</h3>
-        <p>Drag reports between severity columns. Filter by status, device, assignee, and due date.</p>
+        <p>Drag reports from Backlog to Done. Severity tags, assignees and filters keep the board sorted.</p>
       </div>
       <div class="card span-2" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/><path d="M11 8v6"/></svg></div>
-        <h3>Design inspectors</h3>
-        <p>Element, typography, and color inspectors with one-click copy CSS and selector.</p>
+        <h3>Device presets</h3>
+        <p>Resize the window to phone, tablet and desktop sizes from the dock to review every breakpoint.</p>
       </div>
       <div class="card span-6" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
@@ -1299,11 +1299,11 @@
       </details>
       <details>
         <summary>Do I need a Google account to sign in?</summary>
-        <p>No. You sign up with an email and password. There is no Google or other third-party identity provider in the loop.</p>
+        <p>No. Sign in with Google if you like, or use an email and password. Google sign-in only shares your name, email and avatar.</p>
       </details>
       <details>
         <summary>Does Marko track what I browse?</summary>
-        <p>No. There is zero analytics and no tracking, and nothing leaves your device unless you choose to share it.</p>
+        <p>No. There is zero analytics and no tracking. Marko only stores what you file (pins, comments and their screenshots) for your project's members.</p>
       </details>
       <details>
         <summary>Do I have to host a backend?</summary>

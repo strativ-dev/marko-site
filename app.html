@@ -266,6 +266,8 @@
     .adm-table .sub { display: block; color: var(--muted); font-size: 12px; }
     .adm-tag { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--blue-wash); color: var(--blue-deep); margin-left: 6px; }
     .adm-tag.off { background: rgba(229,72,77,.14); color: #e5484d; }
+    .adm-tag.wait { background: rgba(234,179,8,.16); color: #a16207; }
+    .person.pending .p-av { opacity: .45; }
     /* A label is inline by default, which ignores .sw's width and height; in a
        table cell (unlike a flex row) that collapsed the switch to nothing. */
     .adm-table .sw { display: inline-block; vertical-align: middle; }
@@ -1085,8 +1087,10 @@ function renderSidebar() {
     }</p>`;
   // Always available, including on an empty list — that is exactly when it is
   // wanted. Appended after the rows so it scrolls with them.
-  $("#sb-list").insertAdjacentHTML("beforeend", newProjectBtn);
-  $("#sb-new").addEventListener("click", openCreateModal);
+  if (!pending) {
+    $("#sb-list").insertAdjacentHTML("beforeend", newProjectBtn);
+    $("#sb-new").addEventListener("click", openCreateModal);
+  }
   document.querySelectorAll(".sb-item").forEach((el) =>
     el.addEventListener("click", () => { location.hash = "#/p/" + el.dataset.pid; })
   );
@@ -1099,6 +1103,16 @@ function currentPid() {
 
 /* ── main views ── */
 function severityOf(h) { return SEVERITIES.some((s) => s.id === h.severity) ? h.severity : "neutral"; }
+
+function renderPending() {
+  current = null;
+  projects = [];
+  renderSidebar();
+  $("#main").innerHTML = `<div class="state">
+    <div class="big">Admin approval pending</div>
+    <p>An admin has to approve your account before you can see or create projects. Reload this page once you've been approved.</p>
+  </div>`;
+}
 
 function renderEmptyHome() {
   $("#main").innerHTML = `<div class="state">
@@ -1172,8 +1186,8 @@ function renderProject() {
       <div class="spacer"></div>
       <div class="people" id="people">
         ${roster.map((m) => `
-          <button class="person ${filters.author === m ? "on" : ""}" data-who="${esc(m)}"
-                  title="${esc(m)} &mdash; ${authored(m)} comment${authored(m) === 1 ? "" : "s"}">
+          <button class="person ${filters.author === m ? "on" : ""} ${(project.pending || []).includes(m) ? "pending" : ""}" data-who="${esc(m)}"
+                  title="${esc(m)} &mdash; ${(project.pending || []).includes(m) ? "admin approval pending" : `${authored(m)} comment${authored(m) === 1 ? "" : "s"}`}">
             <span class="p-av" style="background:${avatarColor(m)}">${esc(initials(m))}</span>
             <span class="p-n">${authored(m)}</span>
           </button>`).join("")}
@@ -1834,6 +1848,7 @@ function openShareModal() {
       <div class="mrow" style="display:flex;align-items:center;gap:9px;padding:6px 0">
         <span class="av sm" style="background:${avatarColor(m.email)}">${esc(initials(m.email))}</span>
         <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px">${esc(m.email)}</span>
+        ${(p.pending || []).includes(m.email) ? `<span class="adm-tag wait" title="This person can't see the project until an admin approves their account">Approval pending</span>` : ""}
         ${m.owner ? `<span style="font-size:11px;color:var(--muted)">Owner</span>`
           : (isOwner ? `<button class="mrow-x" data-email="${esc(m.email)}" title="Remove from project"
                style="border:0;background:var(--card);color:var(--muted);width:24px;height:24px;border-radius:6px;cursor:pointer">×</button>` : "")}
@@ -1868,12 +1883,14 @@ function openShareModal() {
     if (!emails.length) { st.textContent = "Enter at least one email."; st.className = "status err"; return; }
     st.textContent = "Inviting…"; st.className = "status";
     try {
-      const { members, added } = await api(`/projects/${p.id}/invites`, { method: "POST", body: JSON.stringify({ emails }) });
+      const { members, pending, added } = await api(`/projects/${p.id}/invites`, { method: "POST", body: JSON.stringify({ emails }) });
       p.members = members;
+      p.pending = pending;
       ov.querySelector("#sh-emails").value = "";
       paintMembers();
       renderProject();
-      st.textContent = added.length ? `Invited ${added.join(", ")}.` : "Already members.";
+      const waiting = added.filter((e) => pending.includes(e));
+      st.textContent = added.length ? `Invited ${added.join(", ")}.${waiting.length ? " New accounts need admin approval first." : ""}` : "Already members.";
       st.className = "status ok";
     } catch (e) { st.textContent = "Failed: " + e.message; st.className = "status err"; }
   });
@@ -2556,6 +2573,7 @@ function paintMentions() {
 
 /* ── admin view ── */
 let isAdmin = false;
+let pending = false;   // signed in, but an admin hasn't approved the account yet
 let adminTab = "users";
 // Supabase Free plan quotas (org "strativ-team-design org", checked 2026-11-13).
 // Nothing in Postgres exposes the plan, so change these if the plan changes.
@@ -2582,6 +2600,8 @@ async function renderAdmin() {
   catch (e) { $("#main").innerHTML = `<div class="state"><div class="big">Can't load the admin panel</div><p>${esc(e.message)}</p></div>`; return; }
   const me = session.email.toLowerCase();
   const disabled = d.users.filter((u) => u.disabled).length;
+  // Waiting for approval floats to the top.
+  d.users.sort((a, b) => b.pending - a.pending);
   const st = d.storage;
   $("#main").innerHTML = `
     <div class="topbar">
@@ -2591,7 +2611,7 @@ async function renderAdmin() {
     </div>
     <div class="adm-body">
       <div class="adm-stats">
-        <div class="adm-stat"><span>Users</span><b>${d.users.length}</b><small>${disabled} disabled</small></div>
+        <div class="adm-stat"><span>Users</span><b>${d.users.length}</b><small>${d.users.filter((u) => u.pending).length} pending · ${disabled} disabled</small></div>
         <div class="adm-stat"><span>Projects</span><b>${d.projects.length}</b><small>${d.projects.filter((p) => p.archived).length} archived</small></div>
         <div class="adm-stat"><span>Screenshot storage</span><b>${fmtBytes(st.shotBytes)}</b>${meter(st.shotBytes, PLAN_FILE_BYTES)}<small>of ${fmtBytes(PLAN_FILE_BYTES)} · ${st.shotFiles} files</small></div>
         <div class="adm-stat"><span>Database size</span><b>${fmtBytes(st.dbBytes)}</b>${meter(st.dbBytes, PLAN_DB_BYTES)}<small>of ${fmtBytes(PLAN_DB_BYTES)} · ${Math.round((st.dbBytes / PLAN_DB_BYTES) * 100)}% used</small></div>
@@ -2605,7 +2625,7 @@ async function renderAdmin() {
         <table class="adm-table">
           <tr><th>User</th><th>Joined</th><th>Last sign-in</th><th class="num">Projects</th><th class="num">Enabled</th></tr>
           ${d.users.map((u) => `<tr>
-            <td><b>${esc(u.name || u.email.split("@")[0])}</b>${u.admin ? `<span class="adm-tag">Admin</span>` : ""}${u.disabled ? `<span class="adm-tag off">Disabled</span>` : ""}<span class="sub">${esc(u.email)}</span></td>
+            <td><b>${esc(u.name || u.email.split("@")[0])}</b>${u.admin ? `<span class="adm-tag">Admin</span>` : ""}${u.disabled ? `<span class="adm-tag off">Disabled</span>` : ""}${u.pending ? `<span class="adm-tag wait">Pending approval</span> <button class="btn blue" data-approve="${esc(u.id)}" style="padding:2px 10px;font-size:12px">Approve</button>` : ""}<span class="sub">${esc(u.email)}</span></td>
             <td>${fmtDate(u.createdAt)}</td>
             <td>${u.lastSignIn ? fmtWhen(Date.parse(u.lastSignIn)) : "Never"}</td>
             <td class="num">${u.projects}</td>
@@ -2654,6 +2674,11 @@ async function renderAdmin() {
     try { await api("/admin/users/" + cb.dataset.uid, { method: "PATCH", body: JSON.stringify({ disabled: off }) }); renderAdmin(); }
     catch (e) { cb.checked = !off; fail(e); }
   }));
+  document.querySelectorAll("[data-approve]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    try { await api("/admin/users/" + b.dataset.approve, { method: "PATCH", body: JSON.stringify({ approve: true }) }); renderAdmin(); }
+    catch (e) { b.disabled = false; fail(e); }
+  }));
   document.querySelectorAll("[data-rm-admin]").forEach((b) => b.addEventListener("click", async () => {
     const email = b.dataset.rmAdmin;
     if (!(await confirmModal({ title: "Remove admin?", body: `${email} will lose access to the admin panel.`, okLabel: "Remove", danger: true }))) return;
@@ -2668,6 +2693,7 @@ async function renderAdmin() {
 }
 
 async function route() {
+  if (pending) { renderPending(); return; }
   const adminView = isAdmin && location.hash === "#/admin";
   document.body.classList.toggle("admin-view", adminView);
   $("#mi-view-admin").classList.toggle("view-on", adminView);
@@ -2761,7 +2787,7 @@ async function boot() {
     $("#acct-menu").hidden = true;
     if (location.hash === "#/admin") location.hash = "";
   });
-  try { isAdmin = (await api("/admin/me")).admin; } catch {}
+  try { ({ admin: isAdmin, pending } = await api("/admin/me")); } catch {}
   $("#mi-views").hidden = !isAdmin;
   refreshMentionBadge();
   subscribeNotifications();

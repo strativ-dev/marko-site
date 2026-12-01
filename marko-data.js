@@ -28,6 +28,14 @@
     createdAt: p.created_at, updatedAt: p.updated_at,
   });
 
+  // Which of these member emails are still waiting for admin approval. RLS
+  // only returns co-members' rows (an admin sees all, hence the filter).
+  async function pendingOf(emails) {
+    if (!emails.length) return [];
+    const { data } = await sb.from("pending_users").select("email").in("email", emails);
+    return (data || []).map((r) => r.email);
+  }
+
   function countsOf(pins) {
     const c = { active: 0, resolved: 0, total: 0 };
     for (const p of pins) { c.total++; if (p.status === "resolved" || p.status === "done") c.resolved++; else c.active++; }
@@ -126,11 +134,16 @@
             const { data: proj, error } = await sb.from("projects")
               .select("*, project_members(email)").eq("id", pid).single();
             if (error) throw new Error("not_found");
-            const { data: pins } = await sb.from("pins")
-              .select("*, comments(*)").eq("project_id", pid)
-              .order("created_at")
-              .order("created_at", { referencedTable: "comments", ascending: true });
-            return { project: mapProject(proj), pins: (pins || []).map(mapPin) };
+            const project = mapProject(proj);
+            const [{ data: pins }, pending] = await Promise.all([
+              sb.from("pins")
+                .select("*, comments(*)").eq("project_id", pid)
+                .order("created_at")
+                .order("created_at", { referencedTable: "comments", ascending: true }),
+              pendingOf(project.members),
+            ]);
+            project.pending = pending;
+            return { project, pins: (pins || []).map(mapPin) };
           }
           if (method === "PATCH") {
             const patch = { updated_at: new Date().toISOString() };
@@ -156,7 +169,8 @@
           });
           if (error) throw error;
           const { data: all } = await sb.from("project_members").select("email").eq("project_id", pid);
-          return { members: (all || []).map((m) => m.email), added: data.added || [], emailed: data.emailed || [] };
+          const members = (all || []).map((m) => m.email);
+          return { members, pending: await pendingOf(members), added: data.added || [], emailed: data.emailed || [] };
         }
 
         if (seg[2] === "members" && method === "DELETE") {
@@ -247,8 +261,10 @@
       // by is_admin(), so a non-admin calling these just gets "forbidden".
       if (seg[0] === "admin") {
         if (seg[1] === "me") {
-          const { data } = await sb.rpc("is_admin");
-          return { admin: data === true };
+          // Boot-time "who am I": admin, and still waiting for approval.
+          // `=== false` so an RPC error never locks anyone out.
+          const [{ data }, { data: ok }] = await Promise.all([sb.rpc("is_admin"), sb.rpc("is_approved")]);
+          return { admin: data === true, pending: ok === false };
         }
         if (seg.length === 1) {
           const { data, error } = await sb.rpc("admin_overview");
@@ -256,7 +272,9 @@
           return data;
         }
         if (seg[1] === "users" && seg[2] && method === "PATCH") {
-          const { error } = await sb.rpc("admin_set_disabled", { uid: seg[2], off: !!body.disabled });
+          const { error } = body.approve
+            ? await sb.from("pending_users").delete().eq("id", seg[2])
+            : await sb.rpc("admin_set_disabled", { uid: seg[2], off: !!body.disabled });
           if (error) throw error;
           return { ok: true };
         }
