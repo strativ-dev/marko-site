@@ -271,6 +271,13 @@
           if (error) throw error;
           return data;
         }
+        if (seg[1] === "users" && seg[2] && method === "DELETE") {
+          // keep = project ids that move to the calling admin; the user's other
+          // projects are deleted with them.
+          const { data, error } = await sb.rpc("admin_delete_user", { uid: seg[2], keep: body.keep || [] });
+          if (error) throw error;
+          return data;
+        }
         if (seg[1] === "users" && seg[2] && method === "PATCH") {
           const { error } = body.approve
             ? await sb.from("pending_users").delete().eq("id", seg[2])
