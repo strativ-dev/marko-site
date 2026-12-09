@@ -1,0 +1,15 @@
+{
+  "name": "Marko",
+  "short_name": "Marko",
+  "description": "Bug reports and UX feedback pinned to real page elements, tracked on a team kanban board.",
+  "id": "app.html",
+  "start_url": "app.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "marko-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "marko-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

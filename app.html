@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Marko — Projects</title>
   <link rel="icon" href="marko-128.png?v=1.14.0" />
+  <link rel="manifest" href="app.webmanifest" />
+  <link rel="apple-touch-icon" href="marko-192.png" />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fragment+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -114,39 +117,27 @@
     input, select { font: inherit; }
     a { color: inherit; text-decoration: none; }
 
-    /* ── sidebar ── */
+    /* ── sidebar: a narrow icon rail. Projects live in the main window. ── */
     aside {
-      width: 340px; flex-shrink: 0; background: var(--sidebar); color: #dfe3ee;
-      display: flex; flex-direction: column; padding: 20px 18px;
+      width: 64px; flex-shrink: 0; background: var(--sidebar); color: #dfe3ee;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 0 14px;
     }
-    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 16px; }
-    .sb-brand img {
-      width: 30px; height: 30px; border-radius: 8px; display: block;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.18);
-    }
-    .sb-brand b { font-size: 16px; color: #fff; font-family: var(--display); }
-    /* Shortcut to the landing page's install section, pushed to the far end of
-       the brand row. */
-    .sb-ext {
-      margin-left: auto; display: flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 999px;
-      color: #c3c8d6; font-size: 12.5px; font-weight: 500; white-space: nowrap;
+    .rail-btn {
+      position: relative; width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; color: #8a90a3;
       transition: background .18s ease, color .18s ease;
     }
-    .sb-ext:hover { background: rgba(255, 255, 255, .08); color: #fff; }
-    .sb-ext svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .sb-mentions {
-      display: flex; align-items: center; gap: 9px; width: 100%;
-      padding: 9px 12px; margin-bottom: 12px; border-radius: 9px;
-      color: #c3c8d6; font-size: 13.5px; text-align: left;
-    }
-    .sb-mentions:hover { background: rgba(255,255,255,.06); color: #fff; }
-    .sb-mentions.active { background: rgba(0,153,255,.28); color: #fff; }
-    .sb-mentions svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .sb-mentions span:not(.cnt) { flex: 1; }
-    .sb-mentions .cnt {
-      background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
-      border-radius: 999px; padding: 1px 7px;
+    .rail-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .rail-btn.active { background: rgba(0,153,255,.28); color: #fff; }
+    .rail-btn svg { width: 19px; height: 19px; }
+    .rail-logo { margin-bottom: 10px; }
+    .rail-logo:hover, .rail-logo.active { background: none; }
+    .rail-logo img { width: 34px; height: 34px; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+    .rail-spacer { flex: 1; }
+    .rail-btn .cnt {
+      position: absolute; top: 1px; right: 0; min-width: 17px; height: 17px; padding: 0 5px;
+      background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; line-height: 17px;
+      border-radius: 999px; box-shadow: 0 0 0 2px var(--sidebar);
     }
     .mention-list { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; overflow-y: auto; }
     .mention-item {
@@ -166,58 +157,8 @@
     .mention-item .who span { color: var(--muted); }
     .mention-item .txt { font-size: 13.5px; color: var(--sub); margin-bottom: 5px; }
     .mention-item .when { font-size: 11.5px; color: var(--muted); }
-    .sb-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
-    .sb-tab {
-      flex: 1; padding: 8px 6px; border-radius: 10px;
-      font-size: 12.5px; font-weight: 500; color: #8a90a3;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background .25s ease, color .25s ease;
-    }
-    .sb-tab:hover { color: #fff; }
-    .sb-tab.on { background: rgba(255,255,255,.08); color: #fff; }
-    .sb-tab span {
-      background: rgba(255,255,255,.12); border-radius: 999px;
-      padding: 1px 7px; font-size: 10.5px; font-weight: 700;
-    }
-    .sb-search { position: relative; margin-bottom: 14px; }
-    .sb-search input {
-      width: 100%; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 9px; padding: 9px 12px; color: #fff; outline: 0;
-    }
-    .sb-search input::placeholder { color: #8a90a3; }
-    .sb-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-    .sb-item {
-      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
-      border-radius: 9px; color: #c3c8d6; text-align: left; width: 100%;
-    }
-    .sb-item:hover { background: rgba(255,255,255,.06); }
-    /* Subtle create action at the end of the project list. Shares .sb-item
-       metrics so it lines up with the rows above it. */
-    .sb-new {
-      display: flex; align-items: center; gap: 10px; padding: 9px 10px;
-      border-radius: 9px; color: #8a90a3; font-size: 13px; text-align: left;
-      width: 100%; margin-top: 2px; flex-shrink: 0;
-      transition: background .18s ease, color .18s ease;
-    }
-    .sb-new:hover { background: rgba(255,255,255,.06); color: #fff; }
-    .sb-new .ico {
-      width: 26px; height: 26px; border-radius: 7px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
-    }
-    .sb-new svg { width: 14px; height: 14px; }
-    .sb-item.active { background: rgba(0,153,255,.28); color: #fff; }
-    .sb-item .dot {
-      width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.12);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 12px; color: #fff; flex-shrink: 0;
-    }
-    .sb-item .meta { min-width: 0; }
-    .sb-item .meta b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sb-item .meta span { font-size: 11.5px; color: #8a90a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-    .sb-item .cnt { margin-left: auto; font-size: 11px; background: rgba(255,255,255,.12); border-radius: 99px; padding: 2px 8px; }
-    .sb-foot { border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; margin-top: 12px; position: relative; }
-    .sb-account { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px; border-radius: 9px; }
+    .sb-foot { border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; margin-top: 6px; position: relative; width: 40px; }
+    .sb-account { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; }
     .sb-account:hover { background: rgba(255,255,255,.06); }
     .sb-account .av {
       width: 30px; height: 30px; border-radius: 50%; background: var(--blue);
@@ -226,11 +167,8 @@
     }
     /* Google accounts get a real photo instead of the initials badge. */
     .av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-    .sb-account .who { min-width: 0; text-align: left; }
-    .sb-account .who b { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sb-account .who span { font-size: 11px; color: #8a90a3; }
     .acct-menu {
-      position: absolute; bottom: 54px; left: 6px; right: 6px;
+      position: absolute; bottom: 0; left: calc(100% + 18px); width: 260px;
       background: #1b2130; border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
       padding: 6px; box-shadow: 0 18px 50px rgba(0,0,0,.5); z-index: 20;
     }
@@ -244,13 +182,14 @@
       font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
     }
     .acct-ws span:not(.av) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acct-who { padding: 6px 12px 2px; }
+    .acct-who b { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acct-who span { display: block; font-size: 11.5px; color: #8a90a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Admin view: the sidebar drops the user-only project list and keeps the
+    /* Admin view: the rail drops the user-only mentions and keeps the
        account menu, so the switch back is always where it was. */
     .acct-menu .view-on::after { content: "✓"; float: right; color: #4da3f7; font-weight: 700; }
-    body.admin-view .sb-mentions, body.admin-view .sb-tabs,
-    body.admin-view .sb-search, body.admin-view .sb-list { display: none; }
-    body.admin-view .sb-foot { margin-top: auto; }
+    body.admin-view #btn-mentions { display: none; }
     .adm-body { flex: 1; overflow-y: auto; padding: 24px; background: var(--card); display: flex; flex-direction: column; gap: 16px; }
     .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
     .adm-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
@@ -340,6 +279,40 @@
     .topbar h1 { font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar .url { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar .spacer { flex: 1; }
+    .topbar input[type="search"] {
+      border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; flex: 0 1 220px; min-width: 0; outline: 0;
+      background: var(--surface); color: var(--text);
+    }
+    .topbar input[type="search"]::placeholder { color: var(--muted); }
+    .topbar input[type="search"]:focus { border-color: var(--blue); }
+    .home-bar { flex-wrap: wrap; }
+    @media (max-width: 600px) { .home-bar input[type="search"] { order: 3; flex-basis: 100%; } }
+    .prof-tab span { margin-left: 4px; font-size: 11.5px; color: var(--muted); }
+    .pgrid {
+      flex: 1; overflow-y: auto; padding: 24px; align-content: start;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px;
+    }
+    .pgrid > p { color: var(--muted); font-size: 13.5px; }
+    .pcard {
+      display: flex; flex-direction: column; gap: 14px; padding: 16px; text-align: left;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .pcard:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .pcard.muted { opacity: .7; }
+    .pcard .top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .pcard .dot {
+      position: relative; width: 38px; height: 38px; border-radius: 10px; background: var(--card);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; color: var(--text); flex-shrink: 0;
+    }
+    .pcard .dot img { position: absolute; width: 20px; height: 20px; }
+    .pcard .dot.has-ico { color: transparent; }
+    .pcard .meta { min-width: 0; }
+    .pcard .meta b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pcard .meta span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pcard .stats { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); }
+    .pcard .stats b { color: var(--text); font-weight: 600; }
     .btn {
       border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 13.5px;
       display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
@@ -489,7 +462,8 @@
     .drop-line { height: 2px; border-radius: 2px; background: var(--blue); flex-shrink: 0; }
     /* Comments can contain newlines (Shift+Enter in the dock composer), and
        renderText escapes rather than converting them to <br>. */
-    .hcard .txt { font-size: 13px; line-height: 1.5; color: var(--text); margin-bottom: 12px; word-wrap: break-word; white-space: pre-wrap; }
+    .hcard .txt { font-size: 13px; line-height: 1.5; color: var(--text); margin-bottom: 12px; word-wrap: break-word; white-space: pre-wrap;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
     .hcard .meta { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11.5px; }
     .hcard .n {
       display: inline-flex; align-items: center; gap: 4px;
@@ -847,37 +821,27 @@
       select option::checkmark { display: none; }
     }
 
-    @media (max-width: 760px) {
-      aside { display: none; }
-    }
   </style>
 </head>
 <body>
 
 <aside>
-  <div class="sb-brand"><img src="marko-128.png?v=1.14.0" alt="" /><b>Marko</b>
-    <button class="sb-ext" id="btn-ext" title="Get the browser extension">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" />
-      </svg>
-      <span>Extension</span>
-    </button>
-  </div>
-  <button class="sb-mentions" id="btn-mentions">
+  <button class="rail-btn rail-logo" id="btn-home" title="Projects"><img src="marko-128.png?v=1.14.0" alt="Marko" /></button>
+  <button class="rail-btn" id="btn-mentions" title="Mentions">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" />
     </svg>
-    <span>Mentions</span>
     <span class="cnt" id="mentions-badge" hidden></span>
   </button>
-  <div class="sb-tabs">
-    <button class="sb-tab on" data-sbtab="active">Active <span id="sb-n-active">0</span></button>
-    <button class="sb-tab" data-sbtab="archived">Archived <span id="sb-n-archived">0</span></button>
-  </div>
-  <div class="sb-search"><input id="sb-search" placeholder="Search" /></div>
-  <div class="sb-list" id="sb-list"></div>
+  <div class="rail-spacer"></div>
+  <button class="rail-btn" id="btn-ext" title="Download the browser extension">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" />
+    </svg>
+  </button>
   <div class="sb-foot">
     <div class="acct-menu" id="acct-menu" hidden>
+      <div class="acct-who"><b id="acct-name">…</b><span id="acct-email"></span></div>
       <div class="acct-ws"><span class="av" id="ws-av">?</span><span id="ws-name">workspace</span>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#4da3f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
       </div>
@@ -894,9 +858,8 @@
       <hr />
       <button class="danger" id="mi-logout">Sign out</button>
     </div>
-    <button class="sb-account" id="btn-account">
+    <button class="sb-account" id="btn-account" title="Account">
       <span class="av" id="acct-av">?</span>
-      <span class="who"><b id="acct-name">…</b><span id="acct-email"></span></span>
     </button>
   </div>
 </aside>
@@ -1014,7 +977,8 @@ const renderMentionsFull = (t) => esc(t).replace(MENTION_RE, (m) => `<span class
 
 let session = null;   // { token, exp, email, name }
 let projects = [];
-let sbTab = "active";   // which sidebar tab is showing
+let sbTab = "active";   // which home-grid tab is showing
+let homeQ = "";          // home-grid search text
 let current = null;   // { project, pins }
 let filters = { q: "", severity: "all", assignee: "", author: "" };
 
@@ -1055,43 +1019,58 @@ function renderSidebar() {
   if (wsName) wsName.textContent = (session.name || session.email.split("@")[0]) + "'s workspace";
   $("#acct-name").textContent = session.name || session.email.split("@")[0];
   $("#acct-email").textContent = session.email;
-  const q = ($("#sb-search").value || "").toLowerCase();
-  const pid = currentPid();
+  const home = !location.hash || location.hash === "#/";
+  $("#btn-home").classList.toggle("active", home);
+  if ($("#home-grid")) paintGrid();
+}
 
+/* ── home: every project as a card ── */
+function renderHome() {
+  $("#main").innerHTML = `
+    <div class="topbar home-bar">
+      <div class="title"><h1>Projects</h1></div>
+      <div class="spacer"></div>
+      <input type="search" id="home-q" placeholder="Search projects" value="${esc(homeQ)}" />
+      ${pending ? "" : `<button class="btn blue" id="home-new">+ New project</button>`}
+    </div>
+    <div class="prof-tabs">
+      <button class="prof-tab" data-sbtab="active">Active <span id="sb-n-active">0</span></button>
+      <button class="prof-tab" data-sbtab="archived">Archived <span id="sb-n-archived">0</span></button>
+    </div>
+    <div class="pgrid" id="home-grid"></div>`;
+  $("#home-q").addEventListener("input", (e) => { homeQ = e.target.value; paintGrid(); });
+  if (!pending) $("#home-new").addEventListener("click", openCreateModal);
+  document.querySelectorAll("[data-sbtab]").forEach((t) =>
+    t.addEventListener("click", () => { sbTab = t.dataset.sbtab; paintGrid(); })
+  );
+  paintGrid();
+}
+
+function paintGrid() {
+  const q = homeQ.toLowerCase();
   const active = projects.filter((p) => !p.archived);
   const archived = projects.filter((p) => p.archived);
   $("#sb-n-active").textContent = active.length;
   $("#sb-n-archived").textContent = archived.length;
-  document.querySelectorAll(".sb-tab").forEach((t) =>
-    t.classList.toggle("on", t.dataset.sbtab === sbTab)
-  );
-
-  const shown = sbTab === "archived" ? archived : active;
-  const newProjectBtn = `<button class="sb-new" id="sb-new">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-    <span>New project</span>
-  </button>`;
-  $("#sb-list").innerHTML = shown
-    .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.url || "").toLowerCase().includes(q))
-    .map((p) => {
-      let host = "";
-      try { host = new URL(p.url).host; } catch {}
-      const active = p.counts ? p.counts.active : 0;
-      return `<button class="sb-item ${p.id === pid ? "active" : ""} ${p.archived ? "muted" : ""}" data-pid="${p.id}">
-        <span class="dot">${esc(initials(p.name))}</span>
+  document.querySelectorAll("[data-sbtab]").forEach((t) => t.classList.toggle("on", t.dataset.sbtab === sbTab));
+  const shown = (sbTab === "archived" ? archived : active)
+    .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.url || "").toLowerCase().includes(q));
+  $("#home-grid").innerHTML = shown.map((p) => {
+    let host = "", origin = "";
+    try { ({ host, origin } = new URL(p.url)); } catch {}
+    const c = p.counts || { active: 0, resolved: 0 };
+    return `<button class="pcard ${p.archived ? "muted" : ""}" data-pid="${p.id}">
+      <span class="top">
+        <span class="dot">${esc(initials(p.name))}${origin ? `<img src="${esc(origin)}/favicon.ico" alt=""
+          onload="this.parentNode.classList.add('has-ico')" onerror="this.remove()">` : ""}</span>
         <span class="meta"><b>${esc(p.name)}</b><span>${esc(host)}</span></span>
-        ${active ? `<span class="cnt">${active}</span>` : ""}
-      </button>`;
-    }).join("") || `<p style="color:#8a90a3;font-size:12.5px;padding:8px 10px">${
-      sbTab === "archived" ? "Nothing archived." : q ? "No match." : "No projects yet."
-    }</p>`;
-  // Always available, including on an empty list — that is exactly when it is
-  // wanted. Appended after the rows so it scrolls with them.
-  if (!pending) {
-    $("#sb-list").insertAdjacentHTML("beforeend", newProjectBtn);
-    $("#sb-new").addEventListener("click", openCreateModal);
-  }
-  document.querySelectorAll(".sb-item").forEach((el) =>
+      </span>
+      <span class="stats"><span><b>${c.active}</b> active</span><span><b>${c.resolved}</b> resolved</span></span>
+    </button>`;
+  }).join("") || `<p>${
+    sbTab === "archived" ? "Nothing archived." : q ? "No match." : pending ? "" : "No projects yet. Create one to start collecting comments."
+  }</p>`;
+  document.querySelectorAll(".pcard").forEach((el) =>
     el.addEventListener("click", () => { location.hash = "#/p/" + el.dataset.pid; })
   );
 }
@@ -1114,14 +1093,6 @@ function renderPending() {
   </div>`;
 }
 
-function renderEmptyHome() {
-  $("#main").innerHTML = `<div class="state">
-    <div class="big">${projects.length ? "Pick a project" : "Create your first project"}</div>
-    <p>${projects.length ? "Select a project from the sidebar to see its comments." : "A project collects every comment your team pins on a site."}</p>
-    <button class="btn blue" id="empty-create">+ Create project</button>
-  </div>`;
-  $("#empty-create").addEventListener("click", openCreateModal);
-}
 
 function syncAuthorBanner() {
   const bar = $("#author-banner");
@@ -1179,6 +1150,9 @@ function renderProject() {
 
   $("#main").innerHTML = `
     <div class="topbar">
+      <button class="kebab" id="btn-back" title="All projects" aria-label="Back to all projects">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
       <div class="title">
         <h1>${esc(project.name)}</h1>
         <div class="url">${esc(host || project.url || "")}</div>
@@ -1247,6 +1221,7 @@ function renderProject() {
     renderSidebar();
   });
   $("#btn-share").addEventListener("click", openShareModal);
+  $("#btn-back").addEventListener("click", () => { location.hash = "#/"; });
   $("#btn-kebab").addEventListener("click", openKebab);
   $("#btn-add").addEventListener("click", () => {
     // Open the site itself; the extension mounts in comment mode there.
@@ -1479,6 +1454,9 @@ function openDrawer(hid) {
         <span>Open page</span>
       </button>` : ""}
       <span style="flex:1"></span>
+      <button class="kebab" id="drawer-share" title="Copy link to this task" aria-label="Share task">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+      </button>
       ${canDelete ? `<button class="kebab del" id="drawer-del" title="Delete comment" aria-label="Delete comment">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
       </button>` : ""}
@@ -1543,6 +1521,21 @@ function openDrawer(hid) {
   setTimeout(() => document.addEventListener("click", drawerDismiss, true), 0);
 
   $("#drawer-close").addEventListener("click", closeDrawer);
+  // Same #/p/<pid>/h/<hid> deep link mentions use. The native share sheet where
+  // there is one (phones, installed PWA), otherwise the clipboard.
+  $("#drawer-share").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const url = location.origin + location.pathname + "#/p/" + current.project.id + "/h/" + h.id;
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: current.project.name, url }); } catch {}
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    const icon = btn.innerHTML;
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+    btn.title = "Link copied";
+    setTimeout(() => { btn.innerHTML = icon; btn.title = "Copy link to this task"; }, 1500);
+  });
   const openPage = $("#d-openpage");
   if (openPage) openPage.addEventListener("click", () => {
     window.open(h.pageUrl, "_blank", "noopener");
@@ -2006,7 +1999,7 @@ function openDeleteModal(p) {
       projects = projects.filter((x) => x.id !== p.id);
       ov.remove();
       location.hash = "";
-      renderSidebar(); renderEmptyHome();
+      renderSidebar(); renderHome();
     } catch (e) {
       go.disabled = false;
       st.textContent = "Failed: " + e.message; st.className = "status err";
@@ -2221,7 +2214,7 @@ function exportedPins() {
 async function renderExport(pid) {
   if (!current || current.project.id !== pid) {
     try { current = await api("/projects/" + pid); }
-    catch { renderEmptyHome(); return; }
+    catch { renderHome(); return; }
   }
   // Options are per project; carrying them across would silently hide
   // everything the moment the author lists differ.
@@ -2477,7 +2470,7 @@ async function openProject(pid) {
     const deep = location.hash.match(/^#\/p\/[a-zA-Z0-9_-]+\/h\/([a-zA-Z0-9_-]+)/);
     if (deep && current.pins.some((h) => h.id === deep[1])) openDrawer(deep[1]);
   } catch {
-    renderEmptyHome();
+    renderHome();
   }
   renderSidebar();
 }
@@ -2711,7 +2704,7 @@ async function route() {
   if (ex) { await renderExport(ex[1]); return; }
   const pid = currentPid();
   if (pid) await openProject(pid);
-  else { current = null; renderEmptyHome(); renderSidebar(); }
+  else { current = null; renderHome(); renderSidebar(); }
 }
 
 /* ── live updates (Supabase Realtime + focus fallback) ── */
@@ -2762,10 +2755,7 @@ async function boot() {
   window.addEventListener("marko-content-ready", async () => {
     try { const { data } = await sb.auth.getSession(); if (data.session) bridgeToExtension(data.session); } catch {}
   }, { once: true });
-  $("#sb-search").addEventListener("input", renderSidebar);
-  document.querySelectorAll(".sb-tab").forEach((t) =>
-    t.addEventListener("click", () => { sbTab = t.dataset.sbtab; renderSidebar(); })
-  );
+  $("#btn-home").addEventListener("click", () => { location.hash = "#/"; });
   $("#btn-account").addEventListener("click", () => { $("#acct-menu").hidden = !$("#acct-menu").hidden; });
   $("#mi-logout").addEventListener("click", logout);
   $("#mi-landing").addEventListener("click", () => { location.href = "index.html"; });
