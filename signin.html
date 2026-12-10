@@ -8,242 +8,124 @@
   <link rel="icon" href="marko-128.png?v=1.14.0" />
   <link rel="manifest" href="app.webmanifest" />
   <link rel="apple-touch-icon" href="marko-192.png" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fragment+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Same preference as the web app, applied before paint.
+    try { const t = localStorage.getItem("marko:theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+  </script>
   <style>
-    /* ── Design tokens — mirrored from index.html ─────────────────
-       Kept name-for-name with the landing page so the two cannot drift
-       apart silently. If a token changes there, change it here too. */
+    /* Kumo (kumo-ui.com) tokens in plain CSS, name-for-name with app.html.
+       If a token changes there, change it here too. */
     :root {
-      --violet: #190096;
-      --blue: #0080ff;
-      --blue-bright: #0099ff;
-      --soft: #78d2ff;
-
-      --sev-high: #e5484d;
-      --sev-done: #22c55e;
-
-      --ink: #06070b;
-      --paper: #ffffff;
-      --paper-2: #f4f6f8;
-
-      --text: #06070b;
-      --sub: #3d4354;
-      --muted: #767d8f;
-      --line: #e5e8ec;
-
-      --display: "Inter Tight", "Inter", -apple-system, sans-serif;
-      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: "Instrument Serif", Georgia, serif;
-      --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      --r-sm: 8px;
-      --r-md: 14px;
-      --r-xl: 30px;
-      --ease: cubic-bezier(.2, .6, .2, 1);
+      color-scheme: light dark;
+      --canvas:  light-dark(oklch(98.75% 0 0), oklch(10% 0 0));
+      --surface: light-dark(#fff, oklch(17% 0 0));
+      --card:    light-dark(oklch(96.5% 0 0), oklch(14% 0 0));
+      --tint:    light-dark(oklch(96% 0 0), oklch(24% 0 0));
+      --control: light-dark(#fff, oklch(20.5% 0 0));
+      --line:    light-dark(oklch(14.5% 0 0 / .1), oklch(30% 0 0));
+      --hairline: light-dark(oklch(93.5% 0 0), oklch(24% 0 0));
+      --text:  light-dark(oklch(20.5% 0 0), oklch(97% 0 0));
+      --muted: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
+      --blue:  light-dark(oklch(57.72% .2324 260), oklch(60% .2 260));
+      --blue-hover: light-dark(oklch(48.8% .243 264.4), oklch(66% .19 260));
+      --blue-deep: light-dark(oklch(42.4% .199 265.6), oklch(70.7% .165 254.6));
+      --danger-text: light-dark(oklch(50.5% .213 27.5), oklch(70.4% .191 22.2));
+      --success-text: light-dark(oklch(43.2% .095 166.9), oklch(90.5% .093 164.2));
+      --edge: light-dark(oklch(0% 0 0 / .1), oklch(100% 0 0 / .1));
+      --drop: light-dark(oklch(0% 0 0 / .08), oklch(0% 0 0 / .45));
+      --shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / .05), oklch(0% 0 0 / .4));
+      --ring: 0 0 0 1px var(--line);
+      --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--blue);
     }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     /* setMode() toggles .hidden on rows, so this has to stay. */
     [hidden] { display: none !important; }
-    html { overflow-x: clip; }
     body {
-      min-height: 100vh;
-      background: var(--ink);
-      color: #fff;
-      font: 15px/1.6 var(--body);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+      background: var(--canvas); color: var(--text);
+      font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.01em; -webkit-font-smoothing: antialiased;
     }
-    a { text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; border-radius: 4px; }
+    a { text-decoration: none; color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 0; box-shadow: var(--focus); }
 
-    /* ── The ink field, as on the landing hero ───────────────────── */
-    /* Padding here is additive to the centred content, so an over-generous
-       band forces a scrollbar that reveals nothing but empty space. The top
-       only needs to clear the fixed nav (whose bottom edge sits at ~54px);
-       the bottom only needs a gutter. */
-    .page-wrap {
-      position: relative; min-height: 100vh; min-height: 100dvh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 88px 20px 32px;
-      overflow: hidden;
-    }
-    .field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-    .field::before {
-      content: ""; position: absolute; inset: 0;
-      background:
-        radial-gradient(58% 52% at 78% 8%, rgba(0,128,255,.34), transparent 68%),
-        radial-gradient(52% 48% at 8% 88%, rgba(25,0,150,.55), transparent 70%),
-        radial-gradient(40% 34% at 62% 78%, rgba(120,210,255,.14), transparent 72%);
-    }
-    .field::after {
-      content: ""; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 100%);
-    }
-    .page-wrap > *:not(.field):not(.rule) { position: relative; z-index: 2; }
-    .rule {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 3;
-      background: linear-gradient(90deg, var(--violet), var(--blue), var(--soft), var(--blue), var(--violet));
-    }
-
-    /* ── Nav — the landing page's glass capsule ──────────────────── */
+    /* Top bar: brand left, a secondary button right. */
     .navbar {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 100;
-      width: min(920px, calc(100% - 24px));
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      padding: 8px 8px 8px 18px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.14);
-      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-      color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--hairline);
     }
-    .brand { display: flex; align-items: center; gap: 9px; font: 700 14.5px var(--display); letter-spacing: -.02em; color: #fff; }
-    .logo-chip { width: 24px; height: 24px; border-radius: 7px; display: block; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; border-radius: 6px; }
+    .logo-chip { width: 24px; height: 24px; border-radius: 6px; display: block; box-shadow: var(--ring); }
     .nav-back {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: #fff; color: var(--ink);
-      padding: 9px 16px; border-radius: 999px;
-      font: 600 13.5px var(--body);
-      transition: background .2s var(--ease);
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+      background: var(--surface); color: var(--text); border-radius: 8px;
+      box-shadow: var(--ring), var(--shadow-xs); font-weight: 500; font-size: 13px;
     }
-    .nav-back:hover { background: #eef0f3; }
+    .nav-back:hover { background: var(--tint); }
 
-    /* ── Hero copy above the card ────────────────────────────────── */
-    .si-eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font: 11.5px/1 var(--mono);
-      letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(255,255,255,.55);
-      margin-bottom: 16px;
-    }
-    .si-eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .55; }
-    .si-hero-title {
-      font-family: var(--display);
-      font-size: clamp(32px, 5.2vw, 54px);
-      font-weight: 700; letter-spacing: -.045em; line-height: 1.02;
-      color: #fff; text-align: center; margin-bottom: 28px;
-    }
-    /* setMode() injects this span, so it must stay a block-level payoff. */
-    .serif {
-      font-family: var(--serif); font-style: italic; font-weight: 400;
-      display: block; letter-spacing: -.03em;
-    }
+    .page-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; }
+    /* The landing-style hero is retired; setMode() still writes into the
+       title, so it stays in the DOM, unshown. */
+    .si-eyebrow, .si-hero-title, .field, .rule { display: none; }
 
-    /* ── Card ────────────────────────────────────────────────────── */
     .si-card {
-      width: min(420px, 100%);
-      background: var(--paper);
-      color: var(--text);
-      border-radius: var(--r-xl);
-      padding: 30px 28px 26px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 28px 70px rgba(0,0,0,.45);
+      width: min(400px, 100%); background: var(--surface); color: var(--text);
+      border-radius: 12px; padding: 24px;
+      box-shadow: var(--ring), 0 4px 12px var(--drop);
     }
 
-    /* ── Tabs — the install section's segmented control ──────────── */
+    /* Kumo segmented Tabs. */
     .si-tabs {
-      display: flex; gap: 4px; margin-bottom: 22px;
-      background: var(--paper-2); padding: 4px; border-radius: 999px;
+      display: flex; gap: 2px; margin-bottom: 20px; padding: 2px;
+      background: var(--card); box-shadow: inset var(--ring); border-radius: 8px;
     }
     .si-tab {
-      flex: 1; padding: 9px 12px; border: 0; background: transparent;
-      border-radius: 999px; font: 600 13.5px var(--body); color: var(--muted);
-      cursor: pointer;
-      transition: background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
+      flex: 1; height: 30px; border: 0; background: transparent; border-radius: 6px;
+      font: inherit; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer;
+      transition: background .15s ease, color .15s ease;
     }
-    .si-tab.active { background: var(--paper); color: var(--text); box-shadow: 0 2px 8px rgba(6,7,11,.1); }
-    .si-tab:not(.active):hover { color: var(--sub); }
+    .si-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--ring), var(--shadow-xs); }
+    .si-tab:not(.active):hover { color: var(--text); }
 
-    /* ── Form ────────────────────────────────────────────────────── */
-    .si-h2 {
-      font-family: var(--display);
-      font-size: 22px; font-weight: 700; letter-spacing: -.035em;
-      color: var(--text); margin-bottom: 5px;
-    }
-    .si-sub { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-bottom: 20px; }
-    .si-field { display: block; margin-bottom: 12px; }
-    .si-field span { display: block; font: 500 12.5px var(--body); color: var(--sub); margin-bottom: 6px; }
+    .si-h2 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 4px; }
+    .si-sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .si-field { display: block; margin-bottom: 14px; }
+    .si-field span { display: block; font-weight: 500; font-size: 13px; margin-bottom: 6px; }
     .si-field input {
-      width: 100%; padding: 12px 14px;
-      border: 1px solid var(--line); border-radius: var(--r-sm);
-      font: 15px var(--body); color: var(--text); background: var(--paper);
-      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+      width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 8px;
+      box-shadow: var(--ring), var(--shadow-xs); font: inherit; color: var(--text); background: var(--control);
     }
-    .si-field input:focus {
-      outline: 0; border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0,128,255,.15);
-    }
+    .si-field input:focus { outline: 0; box-shadow: var(--focus); }
 
-    /* ── Buttons — the landing page's pill language ──────────────── */
-    .si-submit {
-      width: 100%; margin-top: 8px; padding: 14px 20px;
-      background: var(--ink); color: #fff; border: 0; border-radius: 999px;
-      font: 600 15px var(--body); letter-spacing: -.01em; cursor: pointer;
-      transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .2s var(--ease);
+    /* Kumo Button: primary and secondary. */
+    .si-submit, .si-google {
+      width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 8px;
+      font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .15s ease;
     }
-    .si-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(6,7,11,.24); }
-    .si-submit:disabled { opacity: .45; cursor: default; }
+    .si-submit { margin-top: 6px; background: var(--blue); color: #fff; box-shadow: 0 0 0 1px var(--blue-hover), var(--shadow-xs); }
+    .si-submit:hover:not(:disabled) { background: var(--blue-hover); }
+    .si-google { margin-bottom: 16px; background: var(--surface); color: var(--text); box-shadow: var(--ring), var(--shadow-xs); }
+    .si-google:hover:not(:disabled) { background: var(--tint); }
+    .si-submit:disabled, .si-google:disabled { opacity: .5; cursor: default; }
 
-    .si-google {
-      width: 100%; margin-bottom: 16px; padding: 12px 20px;
-      background: var(--paper); color: var(--text);
-      border: 1.5px solid var(--line); border-radius: 999px;
-      font: 600 14.5px var(--body); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      transition: transform .25s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
-    }
-    .si-google:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--ink); }
-    .si-google:disabled { opacity: .45; cursor: default; }
+    .si-divider { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+    .si-divider::before, .si-divider::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
 
-    .si-divider {
-      display: flex; align-items: center; gap: 12px;
-      margin: 0 0 16px;
-      font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-    }
-    .si-divider::before, .si-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-    /* ── Status / footnotes ──────────────────────────────────────── */
     /* setStatus() rewrites className to "si-status [err|ok]". */
     .si-status { min-height: 20px; margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .si-status.err { color: var(--sev-high); }
-    .si-status.ok { color: var(--sev-done); }
-    .si-foot { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.55; }
-    .si-foot a { color: var(--blue-bright); font-weight: 600; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .si-submit:hover:not(:disabled), .si-google:hover:not(:disabled) { transform: none; }
-      .si-submit, .si-google, .si-tab, .si-field input { transition: none; }
-    }
-    /* Short windows: the card is ~608px and non-negotiable, so the hero copy
-       gives way instead — kicker out, payoff back inline, smaller type. That
-       buys ~110px, which covers the common 760-820px laptop viewports. Below
-       ~700px the content genuinely exceeds the window and scrolling is right. */
-    @media (max-height: 820px) {
-      .si-eyebrow { display: none; }
-      .si-hero-title { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 20px; }
-      .si-hero-title .serif { display: inline; }
-      .page-wrap { padding: 78px 20px 26px; }
-    }
-    /* 1366x768 laptops land at ~760 usable; 8px was all that stood between
-       them and a scrollbar. */
-    @media (max-height: 780px) {
-      .page-wrap { padding: 72px 20px 20px; }
-      .si-hero-title { margin-bottom: 16px; }
-    }
-    @media (max-width: 560px) {
-      .page-wrap { padding: 80px 18px 28px; }
-      .si-card { padding: 26px 22px 22px; }
-      .navbar { padding: 8px 8px 8px 14px; }
-      .nav-back { padding: 8px 13px; font-size: 12.5px; }
-    }
+    .si-status.err { color: var(--danger-text); }
+    .si-status.ok { color: var(--success-text); }
+    .si-foot { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .si-foot a { color: var(--blue-deep); font-weight: 500; }
+    .si-foot a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>

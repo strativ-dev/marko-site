@@ -240,6 +240,13 @@
         }
       }
 
+      // /avatars → { email: photoUrl } for everyone with a photo. RLS returns
+      // every profile to approved users, only your own to pending ones.
+      if (seg[0] === "avatars") {
+        const { data } = await sb.from("profiles").select("email,avatar_url").neq("avatar_url", "");
+        return Object.fromEntries((data || []).map((r) => [String(r.email).toLowerCase(), r.avatar_url]));
+      }
+
       // /me
       if (seg[0] === "me") {
         const u = await me();
