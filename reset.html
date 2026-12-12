@@ -5,28 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reset your Marko password</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="marko-128.png?v=1.14.0" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    try { const t = localStorage.getItem("marko:theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+    try { const t = localStorage.getItem("marko:theme") || "dark"; if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
   </script>
   <style>
     /* Kumo tokens, name-for-name with app.html and signin.html. */
     :root {
       color-scheme: light dark;
-      --canvas:  light-dark(oklch(98.75% 0 0), oklch(10% 0 0));
-      --surface: light-dark(#fff, oklch(17% 0 0));
-      --control: light-dark(#fff, oklch(20.5% 0 0));
-      --line:    light-dark(oklch(14.5% 0 0 / .1), oklch(30% 0 0));
-      --text:  light-dark(oklch(20.5% 0 0), oklch(97% 0 0));
-      --muted: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
-      --blue:  light-dark(oklch(57.72% .2324 260), oklch(60% .2 260));
-      --blue-hover: light-dark(oklch(48.8% .243 264.4), oklch(66% .19 260));
-      --blue-deep: light-dark(oklch(42.4% .199 265.6), oklch(70.7% .165 254.6));
-      --danger-text: light-dark(oklch(50.5% .213 27.5), oklch(70.4% .191 22.2));
-      --success-text: light-dark(oklch(43.2% .095 166.9), oklch(90.5% .093 164.2));
+      --canvas:  light-dark(#F4F5F8, #0B0F14);
+      --surface: light-dark(#FFFFFF, #12171F);
+      --control: light-dark(#FFFFFF, #1A202A);
+      --line:    light-dark(#E3E6EC, #2A313D);
+      --text:  light-dark(#0B0F14, #FFFFFF);
+      --muted: light-dark(#5B6472, #A7AFBD);
+      --blue:  light-dark(#0B1A5C, #D4F53C);
+      --primary-hover: light-dark(#1C2C78, #E8E9EC);
+      --primary: light-dark(#0B1A5C, #FFFFFF); --on-primary: light-dark(#FFFFFF, #0B0F14); --on-accent: light-dark(#FFFFFF, #0B0F14); --brand: #0B1A5C;
+      --blue-deep: light-dark(#0B1A5C, #D4F53C);
+      --danger-text: light-dark(#C4262E, #FF7A72);
+      --success-text: light-dark(#16794C, #4CD38A);
       --drop: light-dark(oklch(0% 0 0 / .08), oklch(0% 0 0 / .45));
       --shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / .05), oklch(0% 0 0 / .4));
       --ring: 0 0 0 1px var(--line);
@@ -58,10 +60,10 @@
     input:focus { outline: 0; box-shadow: var(--focus); }
     button {
       width: 100%; height: 36px; padding: 0 12px; margin-top: 6px; border: 0; border-radius: 8px;
-      background: var(--blue); color: #fff; box-shadow: 0 0 0 1px var(--blue-hover), var(--shadow-xs);
+      background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 1px var(--primary-hover), var(--shadow-xs);
       font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s ease;
     }
-    button:hover:not(:disabled) { background: var(--blue-hover); }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
     button:focus-visible { outline: 0; box-shadow: var(--focus); }
     button:disabled { opacity: .5; cursor: default; }
     .status { min-height: 20px; margin-top: 12px; font-size: 13px; color: var(--muted); }
@@ -73,7 +75,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="brand"><img src="marko-128.png?v=1.14.0" alt="" /><b>Marko</b></div>
+    <div class="brand"><img src="marko-128.png?v=1.36.0" alt="" /><b>Marko</b></div>
     <div id="form-wrap">
       <h1>Set a new password</h1>
       <p class="sub">Enter a new password for your Marko account. All existing sessions will be signed out.</p>

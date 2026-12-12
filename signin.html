@@ -5,36 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sign in — Marko</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="marko-128.png?v=1.14.0" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="app.webmanifest" />
-  <link rel="apple-touch-icon" href="marko-192.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0B1A5C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     // Same preference as the web app, applied before paint.
-    try { const t = localStorage.getItem("marko:theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
+    try { const t = localStorage.getItem("marko:theme") || "dark"; if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}
   </script>
   <style>
     /* Kumo (kumo-ui.com) tokens in plain CSS, name-for-name with app.html.
        If a token changes there, change it here too. */
     :root {
       color-scheme: light dark;
-      --canvas:  light-dark(oklch(98.75% 0 0), oklch(10% 0 0));
-      --surface: light-dark(#fff, oklch(17% 0 0));
-      --card:    light-dark(oklch(96.5% 0 0), oklch(14% 0 0));
-      --tint:    light-dark(oklch(96% 0 0), oklch(24% 0 0));
-      --control: light-dark(#fff, oklch(20.5% 0 0));
-      --line:    light-dark(oklch(14.5% 0 0 / .1), oklch(30% 0 0));
-      --hairline: light-dark(oklch(93.5% 0 0), oklch(24% 0 0));
-      --text:  light-dark(oklch(20.5% 0 0), oklch(97% 0 0));
-      --muted: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
-      --blue:  light-dark(oklch(57.72% .2324 260), oklch(60% .2 260));
-      --blue-hover: light-dark(oklch(48.8% .243 264.4), oklch(66% .19 260));
-      --blue-deep: light-dark(oklch(42.4% .199 265.6), oklch(70.7% .165 254.6));
-      --danger-text: light-dark(oklch(50.5% .213 27.5), oklch(70.4% .191 22.2));
-      --success-text: light-dark(oklch(43.2% .095 166.9), oklch(90.5% .093 164.2));
+      --canvas:  light-dark(#F4F5F8, #0B0F14);
+      --surface: light-dark(#FFFFFF, #12171F);
+      --card:    light-dark(#F4F5F8, #0B0F14);
+      --tint:    light-dark(#EBEDF2, #242B37);
+      --control: light-dark(#FFFFFF, #1A202A);
+      --line:    light-dark(#E3E6EC, #2A313D);
+      --hairline: light-dark(#E3E6EC, #2A313D);
+      --text:  light-dark(#0B0F14, #FFFFFF);
+      --muted: light-dark(#5B6472, #A7AFBD);
+      --blue:  light-dark(#0B1A5C, #D4F53C);
+      --primary-hover: light-dark(#1C2C78, #E8E9EC);
+      --primary: light-dark(#0B1A5C, #FFFFFF); --on-primary: light-dark(#FFFFFF, #0B0F14); --on-accent: light-dark(#FFFFFF, #0B0F14); --brand: #0B1A5C;
+      --blue-deep: light-dark(#0B1A5C, #D4F53C);
+      --danger-text: light-dark(#C4262E, #FF7A72);
+      --success-text: light-dark(#16794C, #4CD38A);
       --edge: light-dark(oklch(0% 0 0 / .1), oklch(100% 0 0 / .1));
       --drop: light-dark(oklch(0% 0 0 / .08), oklch(0% 0 0 / .45));
       --shadow-xs: 0 1px 2px light-dark(oklch(0% 0 0 / .05), oklch(0% 0 0 / .4));
@@ -110,8 +112,8 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
       transition: background .15s ease;
     }
-    .si-submit { margin-top: 6px; background: var(--blue); color: #fff; box-shadow: 0 0 0 1px var(--blue-hover), var(--shadow-xs); }
-    .si-submit:hover:not(:disabled) { background: var(--blue-hover); }
+    .si-submit { margin-top: 6px; background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 1px var(--primary-hover), var(--shadow-xs); }
+    .si-submit:hover:not(:disabled) { background: var(--primary-hover); }
     .si-google { margin-bottom: 16px; background: var(--surface); color: var(--text); box-shadow: var(--ring), var(--shadow-xs); }
     .si-google:hover:not(:disabled) { background: var(--tint); }
     .si-submit:disabled, .si-google:disabled { opacity: .5; cursor: default; }
@@ -132,7 +134,7 @@
 
 <nav class="navbar">
   <a class="brand" href="index.html">
-    <img class="logo-chip" src="marko-128.png?v=1.14.0" alt="" />
+    <img class="logo-chip" src="marko-128.png?v=1.36.0" alt="" />
     Marko
   </a>
   <a class="nav-back" href="index.html">

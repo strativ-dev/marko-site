@@ -4,19 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Marko — Projects</title>
-  <link rel="icon" href="marko-128.png?v=1.14.0" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="app.webmanifest" />
-  <link rel="apple-touch-icon" href="marko-192.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0B1A5C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     // Runs before the stylesheet so the page never paints the wrong theme.
-    // "system" stores nothing on the element and lets prefers-color-scheme win.
+    // Dark is the default (brand kit). "system" leaves data-theme unset so
+    // prefers-color-scheme wins.
     (() => {
       try {
-        const t = localStorage.getItem("marko:theme");
+        const t = localStorage.getItem("marko:theme") || "dark";
         if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
       } catch {}
     })();
@@ -27,35 +29,36 @@
        Every value is light-dark(): the theme switch only flips color-scheme. */
     :root {
       color-scheme: light dark;
-      --canvas:  light-dark(oklch(98.75% 0 0), oklch(10% 0 0));     /* page */
-      --surface: light-dark(#fff, oklch(17% 0 0));                  /* kumo-base: cards, panels */
-      --card:    light-dark(oklch(96.5% 0 0), oklch(14% 0 0));      /* kumo-recessed: wells, tracks */
-      --tint:    light-dark(oklch(96% 0 0), oklch(24% 0 0));        /* kumo-tint: hover fill */
-      --control: light-dark(#fff, oklch(20.5% 0 0));                /* inputs */
-      --line:    light-dark(oklch(14.5% 0 0 / .1), oklch(30% 0 0)); /* kumo-line: rings, borders */
-      --hairline: light-dark(oklch(93.5% 0 0), oklch(24% 0 0));
-      --ink: light-dark(oklch(20.5% 0 0), oklch(97% 0 0)); --text: var(--ink);
-      --strong: light-dark(oklch(14.5% 0 0), oklch(98.5% 0 0));
-      --sub:   light-dark(oklch(43.9% 0 0), oklch(80% 0 0));
-      --muted: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
-      --blue:      light-dark(oklch(57.72% .2324 260), oklch(60% .2 260));   /* kumo-brand */
-      --blue-hover: light-dark(oklch(48.8% .243 264.4), oklch(66% .19 260));
-      --blue-deep: light-dark(oklch(42.4% .199 265.6), oklch(70.7% .165 254.6)); /* kumo-link */
-      --blue-wash: light-dark(oklch(57.72% .2324 260 / .09), oklch(60% .2 260 / .2));
-      --danger:      light-dark(oklch(57.7% .245 27.3), oklch(63.7% .237 25.3));
-      --danger-text: light-dark(oklch(50.5% .213 27.5), oklch(70.4% .191 22.2));
-      --danger-tint: light-dark(oklch(93.6% .032 17.7 / .6), oklch(42.9% .176 28.7 / .25));
-      --success:      light-dark(oklch(59.6% .145 163.2), oklch(69.6% .17 162.5));
-      --success-text: light-dark(oklch(43.2% .095 166.9), oklch(90.5% .093 164.2));
-      --warning-text: light-dark(oklch(55% .144 57.5), oklch(75% .183 55.9));
-      --warning-tint: light-dark(oklch(93.1% .107 94.6 / .45), oklch(35.3% .079 65 / .45));
-      --solid: light-dark(oklch(14.5% 0 0), oklch(98.5% 0 0));     /* kumo-contrast */
-      --solid-fg: light-dark(#fff, oklch(14.5% 0 0));
+      --canvas:  light-dark(#F4F5F8, #0B0F14);     /* page */
+      --surface: light-dark(#FFFFFF, #12171F);                  /* kumo-base: cards, panels */
+      --card:    light-dark(#F4F5F8, #0B0F14);      /* kumo-recessed: wells, tracks */
+      --tint:    light-dark(#EBEDF2, #242B37);        /* kumo-tint: hover fill */
+      --control: light-dark(#FFFFFF, #1A202A);                /* inputs */
+      --line:    light-dark(#E3E6EC, #2A313D); /* kumo-line: rings, borders */
+      --hairline: light-dark(#E3E6EC, #2A313D);
+      --ink: light-dark(#0B0F14, #FFFFFF); --text: var(--ink);
+      --strong: light-dark(#0B0F14, #FFFFFF);
+      --sub:   light-dark(#3A4250, #D5DAE2);
+      --muted: light-dark(#5B6472, #A7AFBD);
+      --blue:      light-dark(#0B1A5C, #D4F53C);   /* kumo-brand */
+      --solid-hover: light-dark(#1C2C78, #E8E9EC);
+      --blue-deep: light-dark(#0B1A5C, #D4F53C); /* kumo-link */
+      --blue-wash: light-dark(#E7EAF4, #131C3F);
+      --danger:      light-dark(#C4262E, #FF7A72);
+      --danger-text: light-dark(#C4262E, #FF7A72);
+      --danger-tint: light-dark(rgb(196 38 46 / .1), rgb(255 122 114 / .14));
+      --success:      light-dark(#16794C, #4CD38A);
+      --success-text: light-dark(#16794C, #4CD38A);
+      --warning-text: light-dark(#965500, #F2B84B);
+      --warning-tint: light-dark(rgb(150 85 0 / .1), rgb(242 184 75 / .14));
+      --solid: light-dark(#0B1A5C, #FFFFFF);     /* kit button-primary */
+      --solid-fg: light-dark(#FFFFFF, #0B0F14);
       --sb-thumb: light-dark(oklch(0% 0 0 / .18), oklch(100% 0 0 / .18));
       --sb-thumb-hover: light-dark(oklch(0% 0 0 / .32), oklch(100% 0 0 / .32));
-      --sev-neutral: #0099ff; --sev-low: #22c55e; --sev-medium: #eab308;
+      --brand: #0B1A5C; --info: light-dark(#0B1A5C, #9AA9F2);
+      --sev-neutral: var(--info); --sev-low: #22c55e; --sev-medium: #eab308;
       --sev-high: #f97316; --sev-critical: #e5484d;
-      --sidebar: light-dark(oklch(98% 0 0), oklch(12% 0 0));        /* kumo-elevated */
+      --sidebar: light-dark(#F4F5F8, #0B0F14);        /* kumo-elevated */
       --display: "Inter", -apple-system, sans-serif;
       --r-ctl: 8px;  /* buttons, inputs, menus */
       --r-card: 12px; /* cards, dialogs */
@@ -135,7 +138,7 @@
     .rail-spacer { flex: 1; }
     .rail-btn .cnt {
       position: absolute; top: 1px; right: 0; min-width: 17px; height: 17px; padding: 0 5px;
-      background: var(--danger); color: #fff; font-size: 10px; font-weight: 600; line-height: 17px;
+      background: var(--danger); color: var(--solid-fg); font-size: 10px; font-weight: 600; line-height: 17px;
       border-radius: 999px; box-shadow: 0 0 0 2px var(--sidebar);
     }
     .mention-list { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; overflow-y: auto; }
@@ -146,7 +149,7 @@
     .mention-item:hover { background: var(--tint); }
     .mention-item.unread { box-shadow: inset 3px 0 0 var(--blue), var(--ring); }
     .mention-item .av {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 12px; font-weight: 700; display: flex; align-items: center;
       justify-content: center; flex-shrink: 0;
     }
@@ -160,7 +163,7 @@
     .sb-account { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--r-ctl); }
     .sb-account:hover { background: var(--tint); }
     .sb-account .av {
-      width: 28px; height: 28px; border-radius: 50%; background: var(--blue);
+      width: 28px; height: 28px; border-radius: 50%; background: var(--brand);
       color: #fff; font-weight: 600; font-size: 12px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
@@ -177,7 +180,7 @@
     .acct-menu hr { border: 0; border-top: 1px solid var(--hairline); margin: 4px 0; }
     .acct-ws { display: flex; align-items: center; gap: 9px; padding: 7px 10px; font-size: 13px; color: var(--text); }
     .acct-ws .av {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
     }
     .acct-ws span:not(.av) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -200,6 +203,8 @@
     .adm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .adm-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 0 10px 8px 0; white-space: nowrap; }
     .adm-table td { padding: 10px 10px 10px 0; border-top: 1px solid var(--hairline); vertical-align: middle; }
+    .adm-table :is(th, td):first-child { padding-left: 10px; } /* room for the hover fill */
+    .adm-table tr:has(td):hover td { background: var(--tint); }
     .adm-table td.num, .adm-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
     .adm-table .sub { display: block; color: var(--muted); font-size: 12px; }
     .adm-tag { font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: var(--blue-wash); color: var(--blue-deep); margin-left: 6px; }
@@ -212,6 +217,9 @@
     .modal .keep-list input { width: 16px; height: 16px; padding: 0; flex-shrink: 0; accent-color: var(--blue); box-shadow: none; }
     .keep-list b { display: block; font-size: 13.5px; font-weight: 600; }
     .keep-list small { display: block; font-size: 12px; color: var(--muted); }
+    .keep-list label > span { flex: 1; min-width: 0; }
+    .keep-fate { font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .keep-fate.del { color: var(--danger-text); }
     .adm-tag.wait { background: var(--warning-tint); color: var(--warning-text); }
     .person.pending .p-av { opacity: .45; }
     /* A label is inline by default, which ignores .sw's width and height; in a
@@ -306,10 +314,11 @@
     .pgrid > p { color: var(--muted); font-size: 13.5px; }
     .pcard {
       display: flex; flex-direction: column; gap: 14px; padding: 16px; text-align: left;
-      background: var(--surface); box-shadow: var(--ring); border-radius: var(--r-card);
+      background: var(--surface); box-shadow: 0 0 0 1px var(--edge); border-radius: var(--r-card);
       transition: box-shadow .18s ease;
     }
-    .pcard:hover { box-shadow: var(--shadow-card); }
+    /* Quiet edge at rest, the brighter --line ring (plus lift) on hover. */
+    .pcard:hover { box-shadow: var(--ring), 0 4px 12px var(--drop); }
     .pcard.muted { opacity: .7; }
     .pcard .dot {
       position: relative; width: 32px; height: 32px; border-radius: var(--r-ctl); background: var(--tint);
@@ -338,8 +347,8 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
       transition: background .15s ease, box-shadow .15s ease;
     }
-    .btn.blue { background: var(--blue); color: #fff; box-shadow: 0 0 0 1px var(--blue-hover), var(--shadow-xs); }
-    .btn.blue:hover:not(:disabled) { background: var(--blue-hover); }
+    .btn.blue { background: var(--solid); color: var(--solid-fg); box-shadow: 0 0 0 1px var(--solid-hover), var(--shadow-xs); }
+    .btn.blue:hover:not(:disabled) { background: var(--solid-hover); }
     .btn.ghost { color: var(--text); background: var(--surface); box-shadow: var(--ring), var(--shadow-xs); }
     .btn.ghost:hover:not(:disabled) { background: var(--tint); }
     .btn:focus-visible { box-shadow: var(--focus); }
@@ -352,7 +361,7 @@
     .person:hover { background: var(--tint); }
     .person.on { background: var(--blue-wash); }
     .person .p-av {
-      width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;
     }
     .person.on .p-av { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--blue); }
@@ -421,7 +430,7 @@
       display: flex; gap: 14px; padding: 10px 24px 24px; align-items: stretch;
     }
     .col {
-      width: 272px; flex-shrink: 0; background: light-dark(oklch(96.5% 0 0), oklch(22% 0 0)); /* lifted off the 10% canvas */
+      width: 272px; flex-shrink: 0; background: light-dark(#F4F5F8, #1A202A); /* lifted off the 10% canvas */
       border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--hairline);
       display: flex; flex-direction: column; overflow: hidden;
       min-height: 100%;
@@ -456,7 +465,7 @@
     }
     .col .cards { flex: 1; overflow-y: auto; padding: 2px 10px 10px; display: flex; flex-direction: column; gap: 9px; }
     .hcard {
-      background: light-dark(#fff, oklch(27% 0 0)); /* one step above its column */ border-radius: var(--r-ctl); padding: 12px;
+      background: light-dark(#FFFFFF, #242B37); /* one step above its column */ border-radius: var(--r-ctl); padding: 12px;
       box-shadow: var(--ring), var(--shadow-xs); cursor: grab;
       transition: box-shadow .16s ease;
     }
@@ -483,7 +492,7 @@
               mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/%3E%3C/svg%3E") center/contain no-repeat;
     }
     .hcard .av {
-      width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 20px; height: 20px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
       box-shadow: 0 0 0 2px var(--surface);
     }
@@ -518,7 +527,7 @@
     .ex-code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
     .ex-person { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
     .ex-person .av, .av.sm {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
     }
     .ex-item {
@@ -528,7 +537,7 @@
     }
     .ex-item-head { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 4px; }
     .ex-num {
-      width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
     }
     .ex-item-shot img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
@@ -575,7 +584,7 @@
     }
     .modal input:focus, .modal textarea:focus, .modal select:focus { box-shadow: var(--focus); }
     .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
-    .btn.danger { background: var(--danger); color: #fff; box-shadow: 0 0 0 1px var(--danger-text), var(--shadow-xs); }
+    .btn.danger { background: var(--danger); color: var(--solid-fg); box-shadow: 0 0 0 1px var(--danger-text), var(--shadow-xs); }
     .btn.danger:hover:not(:disabled) { background: var(--danger-text); }
     .btn:disabled { opacity: .45; cursor: default; }
     .danger-head { display: flex; gap: 14px; margin-bottom: 16px; }
@@ -702,7 +711,7 @@
        padding-top matches the row's margin-bottom so the line sits centred in
        the gap. */
     .cmt + .cmt { border-top: 1px solid var(--hairline); padding-top: 14px; }
-    .cmt .av { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cmt .av { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     /* Author and time share one row, the comment sits beneath it, and there is
        no bubble — the avatar column alone carries the grouping. */
     .cmt .cbody { flex: 1; min-width: 0; }
@@ -750,7 +759,7 @@
     }
     .mentions button:hover, .mentions button.on { background: var(--tint); }
     .mentions .av {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff;
       font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .mentions .who { min-width: 0; line-height: 1.25; }
@@ -823,7 +832,7 @@
 <body>
 
 <aside>
-  <button class="rail-btn rail-logo" id="btn-home" title="Projects"><img src="marko-128.png?v=1.14.0" alt="Marko" /></button>
+  <button class="rail-btn rail-logo" id="btn-home" title="Projects"><img src="marko-128.png?v=1.36.0" alt="Marko" /></button>
   <button class="rail-btn" id="btn-mentions" title="Mentions">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" />
@@ -921,7 +930,7 @@ function bridgeToExtension(session) {
 const STATUSES = [
   { id: "backlog",     label: "Backlog",     color: "#7b828e" },
   { id: "todo",        label: "To do",       color: "#eab308" },
-  { id: "in_progress", label: "In progress", color: "#0099ff" },
+  { id: "in_progress", label: "In progress", color: "var(--info)" },
   { id: "done",        label: "Done",        color: "#22c55e" },
 ];
 // Map any stored status onto a column. Legacy pins used active/resolved.
@@ -955,7 +964,7 @@ function fmtStamp(t) {
   return fmtAbs(t);
 }
 // Deterministic avatar color per person (same email → same color everywhere).
-const AV_COLORS = ["#0099ff","#7c5cff","#f97316","#e5484d","#16a34a","#eab308","#06b6d4","#ec4899","#8b5cf6","#f43f5e","#14b8a6","#f59e0b"];
+const AV_COLORS = ["#0B1A5C","#7c5cff","#f97316","#e5484d","#16a34a","#eab308","#06b6d4","#ec4899","#8b5cf6","#f43f5e","#14b8a6","#f59e0b"];
 function avatarColor(seed) {
   const s = String(seed || "?"); let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -2083,15 +2092,13 @@ const THEMES = [["light", "Light"], ["dark", "Dark"], ["system", "System"]];
 // Per browser, not per account: a theme belongs to the device you are looking
 // at, not to your profile on every other machine.
 function currentTheme() {
-  try { return localStorage.getItem("marko:theme") || "system"; } catch { return "system"; }
+  try { return localStorage.getItem("marko:theme") || "dark"; } catch { return "dark"; }
 }
 function applyTheme(t) {
   if (t === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
-  try {
-    if (t === "system") localStorage.removeItem("marko:theme");
-    else localStorage.setItem("marko:theme", t);
-  } catch {}
+  // Store "system" too: an empty slot now means the dark default.
+  try { localStorage.setItem("marko:theme", t); } catch {}
 }
 
 const PREF_ROWS = [
@@ -2602,13 +2609,15 @@ function deleteUserModal(u, owned) {
   return new Promise((resolve) => {
     const ov = modal(`
       <h2>Delete ${esc(u.name || u.email.split("@")[0])}?</h2>
-      <p class="sub">${esc(u.email)} is removed for good: account, memberships and mentions. Their comments in other people's projects stay. This can't be undone.</p>
+      <p class="sub">${esc(u.email)} loses their account for good. This can't be undone.</p>
       ${owned.length ? `
-        <p class="sub" style="margin-bottom:8px">Tick the projects to keep. They move to you; the rest are deleted with all their tasks and comments.</p>
+        <p class="sub" style="margin-bottom:8px"><b>Their projects.</b> Tick any you want to keep: they move to you. Unticked projects are deleted with their tasks.</p>
         <div class="keep-list">${owned.map((p) => `<label>
           <input type="checkbox" value="${esc(p.id)}" />
-          <span><b>${esc(p.name)}</b><small>${p.pins} task${p.pins === 1 ? "" : "s"} · ${esc(p.url || "")}</small></span>
-        </label>`).join("")}</div>` : `<p class="sub">They own no projects.</p>`}
+          <span><b>${esc(p.name)}</b><small>${p.pins} task${p.pins === 1 ? "" : "s"}${p.url ? ` · ${esc(p.url)}` : ""}</small></span>
+          <em class="keep-fate"></em>
+        </label>`).join("")}</div>` : ""}
+      <p class="sub">Comments they left in other people's projects stay.</p>
       <div class="row">
         <button class="btn ghost" data-close>Cancel</button>
         <button class="btn danger" id="du-ok"></button>
@@ -2616,6 +2625,11 @@ function deleteUserModal(u, owned) {
     const ok = ov.querySelector("#du-ok");
     const boxes = [...ov.querySelectorAll(".keep-list input")];
     const label = () => {
+      boxes.forEach((c) => {
+        const f = c.closest("label").querySelector(".keep-fate");
+        f.textContent = c.checked ? "Moves to you" : "Deleted";
+        f.classList.toggle("del", !c.checked);
+      });
       const drop = boxes.filter((c) => !c.checked).length;
       ok.textContent = drop ? `Delete user and ${drop} project${drop === 1 ? "" : "s"}` : "Delete user";
     };

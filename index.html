@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Marko: Free bug report &amp; UX check extension</title>
   <meta name="description" content="Marko is a free Chrome extension for bug reports and UX reviews. Pin comments to any element with an automatic screenshot, triage them on a shared board. Sign in with Google or email and start reporting." />
-  <link rel="icon" href="marko-128.png?v=1.14.0" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0B1A5C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fragment+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        Marko landing — "the inspector"
@@ -22,12 +25,13 @@
        ═══════════════════════════════════════════════════════════════ */
 
     :root {
-      /* Brand gradient stops, unchanged — used as instrument blue on ink
-         rather than as a full sky. */
-      --violet: #190096;
-      --blue: #0080ff;
-      --blue-bright: #0099ff;
-      --soft: #78d2ff;
+      /* Marko brand kit v1.1: Navy is the accent on paper, Lime on ink
+         (.on-ink re-points it). Lime never sits on a light ground. */
+      --navy: #0B1A5C;
+      --lime: #D4F53C;
+      --blue: var(--navy);
+      --blue-bright: var(--navy);
+      --on-accent: #ffffff;
 
       /* Severity colours are the product's own, so the accent set is
          inherited from the thing being sold rather than invented. */
@@ -36,23 +40,22 @@
       --sev-low: #eab308;
       --sev-done: #22c55e;
 
-      --ink: #06070b;
-      --ink-2: #0e1017;
+      --ink: #0B0F14;
+      --ink-2: #12171F;
       --paper: #ffffff;
-      --paper-2: #f4f6f8;
+      --paper-2: #F4F5F8;
 
       /* Re-pointed by .on-ink so every component works on both grounds. */
-      --text: #06070b;
-      --sub: #3d4354;
-      --muted: #767d8f;
-      --line: #e5e8ec;
-      --surface: #f4f6f8;
+      --text: #0B0F14;
+      --sub: #3A4250;
+      --muted: #5B6472;
+      --line: #E3E6EC;
+      --surface: #F4F5F8;
       --raised: #ffffff;
 
-      --display: "Inter Tight", "Inter", -apple-system, sans-serif;
+      --display: "Inter", -apple-system, sans-serif;
       --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: "Instrument Serif", Georgia, serif;
-      --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
       --r-sm: 8px;
       --r-md: 14px;
@@ -68,6 +71,9 @@
       --line: rgba(255,255,255,.13);
       --surface: rgba(255,255,255,.05);
       --raised: rgba(255,255,255,.07);
+      --blue: var(--lime);
+      --blue-bright: var(--lime);
+      --on-accent: var(--ink);
       color: var(--text);
     }
 
@@ -94,7 +100,7 @@
     }
 
     .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-    .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .serif { color: var(--blue); }
 
     /* Every measurement, selector, index and label on the page is mono.
        That register is what makes it read as an instrument. */
@@ -171,7 +177,9 @@
       box-shadow: 0 10px 34px rgba(6,7,11,.09);
     }
     .nav-brand { display: flex; align-items: center; gap: 9px; font: 700 14.5px var(--display); letter-spacing: -.02em; }
-    .nav-brand img { width: 24px; height: 24px; border-radius: 7px; display: block; }
+    .nav-brand img { height: 26px; width: auto; display: block; }
+    .nav-brand .lk-light, .nav.is-scrolled .nav-brand .lk-dark { display: none; }
+    .nav.is-scrolled .nav-brand .lk-light { display: block; }
     .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
     .nav-links a { opacity: .68; transition: opacity .2s; }
     .nav-links a:hover { opacity: 1; }
@@ -188,20 +196,13 @@
     /* ── Hero ──────────────────────────────────────────────────── */
     .hero {
       position: relative;
-      background: var(--ink);
+      background: var(--navy);
       padding: 172px 0 116px;
       overflow: hidden;
     }
     /* Two blooms off the brand gradient, plus a faint measuring grid that
        fades out — the ground the "selection" is drawn on. */
     .hero-field { position: absolute; inset: 0; pointer-events: none; }
-    .hero-field::before {
-      content: ""; position: absolute; inset: 0;
-      background:
-        radial-gradient(58% 52% at 78% 8%, rgba(0,128,255,.34), transparent 68%),
-        radial-gradient(52% 48% at 8% 88%, rgba(25,0,150,.55), transparent 70%),
-        radial-gradient(40% 34% at 62% 78%, rgba(120,210,255,.14), transparent 72%);
-    }
     .hero-field::after {
       content: ""; position: absolute; inset: 0;
       background-image:
@@ -214,7 +215,7 @@
     .hero-inner { position: relative; z-index: 2; }
     .hero-rule {
       position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 3;
-      background: linear-gradient(90deg, var(--violet), var(--blue), var(--soft), var(--blue), var(--violet));
+      background: var(--lime);
     }
 
     .hero-title {
@@ -244,7 +245,7 @@
       content: "";
       position: absolute; inset: -18px -22px;
       border: 1px solid var(--blue-bright);
-      background: rgba(0,128,255,.09);
+      background: rgba(212,245,60,.08);
       border-radius: 8px;
       z-index: 1;
     }
@@ -264,7 +265,7 @@
       position: absolute; z-index: 3;
       left: -22px; top: calc(100% + 26px);
       display: inline-flex; align-items: center; gap: 9px;
-      background: var(--blue-bright); color: #fff;
+      background: var(--blue-bright); color: var(--on-accent);
       padding: 5px 11px; border-radius: 5px;
       font: 11px/1 var(--mono); letter-spacing: .02em;
       white-space: nowrap;
@@ -276,10 +277,13 @@
     .mark-note {
       /* A white card inside .on-ink, so the light tokens are re-pointed
          here — otherwise the body copy inherits white-on-white. */
-      --text: #06070b;
-      --sub: #3d4354;
-      --muted: #767d8f;
-      --line: #e5e8ec;
+      --text: #0B0F14;
+      --sub: #3A4250;
+      --muted: #5B6472;
+      --line: #E3E6EC;
+      --blue: var(--navy);
+      --blue-bright: var(--navy);
+      --on-accent: #ffffff;
       position: absolute; z-index: 3;
       left: calc(100% + 46px); top: 8px;
       width: 272px;
@@ -292,7 +296,7 @@
     .mark-note::before {
       content: ""; position: absolute; left: -46px; top: 22px;
       width: 46px; height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,.15), var(--blue-bright));
+      background: var(--blue-bright);
     }
     .note-top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
     .avatar {
@@ -379,7 +383,7 @@
       background:
         radial-gradient(70% 90% at 22% 82%, rgba(255,255,255,.85), transparent 60%),
         radial-gradient(50% 70% at 78% 20%, rgba(255,255,255,.7), transparent 60%),
-        linear-gradient(120deg, #bfdbfe, #c7d2fe 52%, #bae6fd);
+        linear-gradient(120deg, #E3E6EC, #EBEDF2 52%, #F4F5F8);
     }
     .dp-lines { display: flex; flex-direction: column; gap: 8px; }
     .dp-copy { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin: 0 -12px; }
@@ -396,7 +400,7 @@
        inset flood rather than `background`, which would out-specify
        .dp-hero and erase the mock image the instant it got selected. */
     .tgt { position: relative; border-radius: 9px; transition: box-shadow .35s var(--ease); }
-    .tgt.is-marked { box-shadow: 0 0 0 1.5px var(--blue), inset 0 0 0 999px rgba(0,128,255,.10); }
+    .tgt.is-marked { box-shadow: 0 0 0 1.5px var(--blue), inset 0 0 0 999px rgba(11,26,92,.08); }
     .dpin {
       position: absolute; z-index: 4; top: -11px; right: -11px;
       width: 24px; height: 24px; border-radius: 12px 12px 12px 3px;
@@ -548,7 +552,7 @@
       color: #fff; font: 700 10.5px/1 var(--body);
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .m-toggle { width: 46px; height: 26px; border-radius: 999px; background: #9ecbfb; position: relative; flex-shrink: 0; }
+    .m-toggle { width: 46px; height: 26px; border-radius: 999px; background: var(--navy); position: relative; flex-shrink: 0; }
     .m-toggle i { position: absolute; top: 2.5px; left: 22px; width: 21px; height: 21px; border-radius: 50%; background: #fff; }
     .m-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .m-col { background: var(--paper-2); border-radius: 9px; padding: 7px 6px; }
@@ -671,7 +675,7 @@
     }
     .foot-lead { max-width: 430px; }
     .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 700 16px var(--display); letter-spacing: -.02em; margin-bottom: 13px; }
-    .foot-brand img { width: 26px; height: 26px; border-radius: 7px; }
+    .foot-brand img { height: 28px; width: auto; display: block; }
     .foot-brand .tag { font: 400 12px var(--mono); color: rgba(255,255,255,.4); letter-spacing: .04em; }
     .foot-blurb { color: rgba(255,255,255,.5); font-size: 13.5px; line-height: 1.65; }
     .foot-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 13px; padding-top: 4px; }
@@ -786,7 +790,7 @@
 <script>document.documentElement.classList.add("js");</script>
 
 <nav class="nav" id="nav">
-  <a class="nav-brand" href="#top"><img src="marko-128.png?v=1.14.0" alt="" />Marko</a>
+  <a class="nav-brand" href="#top" aria-label="Marko"><img class="lk-dark" src="marko-horizontal-color-dark.svg" alt="Marko" /><img class="lk-light" src="marko-horizontal-color.svg" alt="" /></a>
   <div class="nav-links">
     <a href="#how">How it works</a>
     <a href="#features">Features</a>
@@ -867,7 +871,7 @@
         <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
         <span class="demo-url">acme.example/product</span>
         <span class="demo-presence">
-          <span class="avatar" style="background:#0080ff">N</span>
+          <span class="avatar" style="background:#0B1A5C">N</span>
           <span class="avatar" style="background:#22c55e">E</span>
           <span class="avatar" style="background:#7c3aed">M</span>
           <span class="avatar" style="background:#db2777">B</span>
@@ -913,7 +917,7 @@
              actually shows them — one open at a time. -->
         <div class="pop" data-pop="1">
           <div class="note-top">
-            <span class="avatar" style="background:#0080ff">N</span>
+            <span class="avatar" style="background:#0B1A5C">N</span>
             <span class="note-who">Nahar</span>
             <span class="note-when">now</span>
           </div>
@@ -1044,7 +1048,7 @@
         <div class="art" aria-hidden="true">
           <div class="m-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span><span class="m-url"></span></div>
           <div style="position:relative;background:#f4f6f8;border-radius:10px;height:94px;margin-bottom:12px">
-            <div style="position:absolute;inset:22px 30px auto 22px;border:1.5px solid #0080ff;border-radius:6px;height:42px;background:rgba(0,128,255,.09)"></div>
+            <div style="position:absolute;inset:22px 30px auto 22px;border:1.5px solid #0B1A5C;border-radius:6px;height:42px;background:rgba(11,26,92,.08)"></div>
             <span class="m-pin" style="position:absolute;left:52px;top:8px;background:#f97316">1</span>
           </div>
           <div class="m-card">
@@ -1097,7 +1101,7 @@
           <div class="m-cols" style="margin-bottom:12px">
             <div class="m-col"><span style="background:#7b828e"></span><div class="m-mini"></div><div class="m-mini"></div></div>
             <div class="m-col"><span style="background:#eab308"></span><div class="m-mini"></div></div>
-            <div class="m-col"><span style="background:#0099ff"></span><div class="m-mini"></div><div class="m-mini"></div></div>
+            <div class="m-col"><span style="background:#0B1A5C"></span><div class="m-mini"></div><div class="m-mini"></div></div>
             <div class="m-col"><span style="background:#22c55e"></span><div class="m-mini"></div></div>
           </div>
           <div class="m-row" style="gap:6px">
@@ -1324,8 +1328,8 @@
     <div class="foot-grid">
       <div class="foot-lead">
         <div class="foot-brand">
-          <img src="marko-128.png?v=1.14.0" alt="" />
-          Marko <span class="tag">Browser extension</span>
+          <img src="marko-horizontal-color-dark.svg" alt="Marko" />
+          <span class="tag">Browser extension</span>
         </div>
         <p class="foot-blurb">Marko saves your bug reports and UX feedback as pins anchored to real page elements, with screenshots and comment threads, so your team can find, fix, and close anything in minutes.</p>
       </div>
@@ -1511,7 +1515,7 @@ document.querySelectorAll(".tab").forEach((btn) => {
   const reply = (n) => root.querySelector('[data-reply="' + n + '"]');
 
   const ACTORS = {
-    Nahar:    "#0080ff",   // design
+    Nahar:    "#0B1A5C",   // design
     Erik:     "#22c55e",   // product
     Mehedi:   "#7c3aed",   // design
     Benjamin: "#db2777",   // product
